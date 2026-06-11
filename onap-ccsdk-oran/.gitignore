@@ -1,0 +1,52 @@
+#####standard .git ignore entries#####
+
+## IDE Specific Files ##
+org.eclipse.core.resources.prefs
+.classpath
+.project
+.settings
+.idea
+.externalToolBuilders
+.checkstyle
+maven-eclipse.xml
+workspace
+.pydevproject
+.vscode
+.factorypath
+
+## Compilation Files ##
+*.class
+**/target
+target
+target-ide
+MANIFEST.MF
+**/yang-gen-sal
+*.interp
+sli/model/src/main/java
+node_modules
+package-lock.json
+
+## Misc Ignores (OS specific etc) ##
+bin/
+dist
+*~
+*.ipr
+*.iml
+*.iws
+classes
+out/
+.DS_STORE
+.metadata
+
+## Documentation ignores ##
+.tox
+_build/
+.swagger*
+docs/offeredapis/**/README.md
+a1-policy-management/api/offeredapis/openapigentool/**/README.md
+a1-policy-management/api/offeredapis/swagger/README.md
+a1-policy-management/api/**/.openapi-generator**
+a1-policy-management/custom/
+
+# Ignore log files
+*.log

@@ -1,0 +1,11 @@
+*** Variables ***
+${VNFM_HOST}      localhost    # Hostname of the VNFM
+${VNFM_PORT}      8080    # Listening port of the VNFM
+${VNFM_SCHEMA}    http
+
+${PODS_SCHEMA}    http
+${PODS_HOST}      localhost    # Hostname of the VNFM
+${PODS_PORT}      8080    # Listening port of the VNFM
+
+${namespaces}    default
+${name}    vdu2

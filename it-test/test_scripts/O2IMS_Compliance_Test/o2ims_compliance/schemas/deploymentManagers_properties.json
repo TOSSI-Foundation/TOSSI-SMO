@@ -1,0 +1,55 @@
+{
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "deploymentManagerId": {
+                "type": "string"
+            },
+            "name": {
+                "type": "string"
+            },
+            "description": {
+                "type": "string"
+            },
+            "deploymentManagementServiceEndpoint": {
+                "type": "string"
+            },
+            "supportedLocations": {
+                "type": "array",
+                "items": {
+                    "type":  "string"
+                }
+            },
+            "capabilities": {
+                "type": "object"
+            },
+            "capacity": {
+                "type": "object"
+            },
+            "oCloudId": {
+                "type": "string"
+            },
+            "serviceUri": {
+                "type": "string"
+            },
+            "extensions": {
+                "type": [
+                    "null",
+                    "object"
+                ],
+                "default": null
+            }
+        },
+        "required": [
+            "deploymentManagerId",
+            "description",
+            "name",
+            "oCloudId",
+            "serviceUri",
+            "supportedLocations",
+            "capabilities",
+            "capacity"
+        ]
+    }
+}

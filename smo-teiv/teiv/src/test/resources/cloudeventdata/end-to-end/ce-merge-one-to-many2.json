@@ -1,0 +1,80 @@
+{
+    "specversion": "1.0",
+    "id": "a30e63c9-d29e-46ff-b99a-b63ed83f1113",
+    "source": "dmi-plugin:nm-1",
+    "type": "topology-inventory-ingestion.merge",
+    "time": "2023-10-25T13:30:01Z",
+    "datacontenttype": "application/json",
+    "dataschema": "topology-inventory-ingestion:events:merge:1.0.0",
+    "data": {
+        "entities": [
+            {
+                "o-ran-smo-teiv-oam:ManagedElement": [
+                    {
+                        "id": "ManagedElement_1",
+                        "sourceIds": [
+                            "urn:3gpp:dn:fdn1",
+                            "urn:cmHandle:1234"
+                        ]
+                    },
+                    {
+                        "id": "ManagedElement_2",
+                        "sourceIds": [
+                            "urn:3gpp:dn:fdn1",
+                            "urn:cmHandle:1234"
+                        ]
+                    }
+                ]
+            },
+            {
+                "o-ran-smo-teiv-ran:ORUFunction": [
+                    {
+                        "id": "ORUFunction_1",
+                        "attributes": {
+
+                        },
+                        "sourceIds": [
+                            "urn:3gpp:dn:fdn1",
+                            "urn:cmHandle:1234"
+                        ]
+                    }
+                ]
+            },
+            {
+                "o-ran-smo-teiv-ran:ODUFunction": [
+                    {
+                        "id": "ODU_1",
+                        "attributes": {
+                            "dUpLMNId": {
+                                "mcc": "250",
+                                "mnc": "210"
+                            },
+                            "gNBDUId": 111,
+                            "gNBId": 123,
+                            "gNBIdLength": 3
+                        },
+                        "sourceIds": [
+                            "urn:3gpp:dn:/SubNetwork=Europe/SubNetwork=Ireland/MeContext=NR01gNodeBRadio00001/ManagedElement=NR01gNodeBRadio00001/ODUFunction=1",
+                            "urn:cmHandle:/395221E080CCF0FD1924103B15873814"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "relationships": [
+            {
+                "o-ran-smo-teiv-rel-oam-ran:MANAGEDELEMENT_MANAGES_ORUFUNCTION": [
+                    {
+                        "id": "relation_1",
+                        "aSide": "ManagedElement_1",
+                        "bSide": "ORUFunction_1",
+                        "sourceIds": [
+                            "fdn_1",
+                            "cmHandleId_1"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

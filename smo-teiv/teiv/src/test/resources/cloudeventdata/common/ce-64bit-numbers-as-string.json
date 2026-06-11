@@ -1,0 +1,63 @@
+{
+    "specversion": "1.0",
+    "id": "a30e63c9-d29e-46ff-b99a-b63ed83f0001",
+    "source": "dmi-plugin:nm-1",
+    "type": "topology-inventory-ingestion.create",
+    "time": "2023-10-25T13:30:01Z",
+    "datacontenttype": "application/json",
+    "dataschema": "topology-inventory-ingestion:events:create:1.0.0",
+    "data": {
+        "entities": [
+            {
+                "o-ran-smo-teiv-ran:NRCellCU": [
+                    {
+                        "id": "entityId_1",
+                        "attributes": {
+                            "nCI": "123",
+                            "nRTAC": 32
+                        },
+                        "sourceIds": [
+                            "source1",
+                            "source2"
+                        ]
+                    }
+                ],
+                "o-ran-smo-teiv-ran:Sector": [
+                    {
+                        "id": "entityId_2",
+                        "attributes": {
+                            "sectorId": "10223372036854775807"
+                        },
+                        "sourceIds": [
+                            "source1",
+                            "source2"
+                        ]
+                    },
+                    {
+                        "id": "entityId_3",
+                        "attributes": {
+                            "sectorId": "5",
+                            "azimuth": "300.1"
+                        },
+                        "sourceIds": [
+                            "source1",
+                            "source2"
+                        ]
+                    }
+                ],
+                "o-ran-smo-teiv-ran:OCUCPFunction": [
+                    {
+                        "id": "entityId_4",
+                        "attributes": {
+                            "gNBId": "-9223372036854775808"
+                        },
+                        "sourceIds": [
+                            "source1",
+                            "source2"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

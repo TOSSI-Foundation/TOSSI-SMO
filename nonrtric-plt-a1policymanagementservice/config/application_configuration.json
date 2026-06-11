@@ -1,0 +1,41 @@
+{
+   "description": "Application configuration",
+   "config": {
+      "controller": [
+         {
+            "name": "controller1",
+            "baseUrl": "http://a1controller:8282",
+            "userName": "admin",
+            "password": "Kp8bJ4SXszM0WXlhak3eHlcse2gAw84vaoGGmJvUy2U"
+         }
+      ],
+      "ric": [
+         {
+            "name": "ric1",
+            "baseUrl": "http://ric1:8085/",
+            "managedElementIds": [
+               "optional_1",
+               "optional_2"
+            ]
+         },
+         {
+            "name": "ric2",
+            "baseUrl": "http://ric2:8085/",
+            "customAdapterClass": "org.onap.ccsdk.oran.a1policymanagementservice.clients.StdA1ClientVersion2$Factory",
+            "managedElementIds": [
+               "optional_3",
+               "optional_4"
+            ]
+         },
+         {
+            "name": "ric3",
+            "baseUrl": "http://ric3:8085/",
+            "controller": "controller1",
+            "managedElementIds": [
+               "optional_5",
+               "optional_6"
+            ]
+         }
+      ]
+   }
+}

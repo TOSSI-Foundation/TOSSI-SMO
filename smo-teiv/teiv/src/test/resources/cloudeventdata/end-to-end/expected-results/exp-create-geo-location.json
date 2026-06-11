@@ -1,0 +1,22 @@
+{
+    "o-ran-smo-teiv-equipment_Site": [
+        {
+            "id": "Site1",
+            "name": "geo-location1",
+            "ST_AsText(\"geo-location\")": "POINT(56.7455 12.78232)",
+            "CD_sourceIds": [
+                "urn:3gpp:dn:fdn1",
+                "urn:cmHandle:1234"
+            ]
+        },
+        {
+            "id": "Site2",
+            "name": "geo-location2",
+            "ST_AsText(\"geo-location\")": "POINT Z (56.7455 12.78232 123.1234)",
+            "CD_sourceIds": [
+                "urn:3gpp:dn:fdn2",
+                "urn:cmHandle:2234"
+            ]
+        }
+    ]
+}

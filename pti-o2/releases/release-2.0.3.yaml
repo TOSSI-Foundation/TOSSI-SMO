@@ -1,0 +1,11 @@
+---
+
+distribution_type: container
+container_release_tag: 2.0.3
+container_pull_registry: nexus3.o-ran-sc.org:10004
+container_push_registry: nexus3.o-ran-sc.org:10002
+project: pti-o2
+ref: b024d12884afe2ac7405fe7767f51e050a095151
+containers:
+    - name: pti-o2imsdms
+      version: 2.0.3

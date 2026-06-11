@@ -1,0 +1,37 @@
+{
+   "types": [
+      {
+         "id": "DmaapInformationType",
+         "dmaapTopicUrl": "/dmaap-topic-1",
+         "useHttpProxy": false,
+         "isJson": true
+      },
+      {
+         "id": "KafkaInformationType",
+         "kafkaInputTopic": "KafkaInput"
+      },
+      {
+         "id": "PmDataOverRest",
+         "dmaapTopicUrl": "/dmaap-topic-2",
+         "useHttpProxy": false,
+         "dataType": "PmData",
+         "isJson": true
+      },
+      {
+         "id": "PmDataOverKafka",
+         "kafkaInputTopic": "FileReadyEvent",
+         "dataType": "PmData",
+         "inputJobType": "xml-file-data-to-filestore",
+         "inputJobDefinition": {
+            "kafkaOutputTopic": "FileReadyEvent",
+            "filestore-output-bucket": "pm-files-json",
+            "filterType": "pmdata",
+            "filter": {
+               "inputCompression": "xml.gz",
+               "outputCompression": "none"
+            }
+         },
+         "isJson": true
+      }
+   ]
+}

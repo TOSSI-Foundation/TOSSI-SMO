@@ -1,0 +1,82 @@
+{
+    "o-ran-smo-teiv-equipment_AntennaModule": [
+        {
+            "id": "AntennaModule_3",
+            "positionWithinSector": "center",
+            "metadata": {
+                "reliabilityIndicator": "OK",
+                "firstDiscovered": "<AFTER TEST START TIME>",
+                "lastModified": "<AFTER TEST START TIME>"
+            }
+        },
+        {
+            "id": "AntennaModule_4",
+            "positionWithinSector": "center2",
+            "metadata": {
+                "reliabilityIndicator": "OK",
+                "firstDiscovered": "<AFTER TEST START TIME>",
+                "lastModified": "<AFTER TEST START TIME>"
+            }
+        }
+    ],
+    "o-ran-smo-teiv-ran_AntennaCapability": [
+        {
+            "id": "AntennaCapability_3",
+            "CD_sourceIds": [
+                "urn:3gpp:dn:SubNetwork=Europe,SubNetwork=Ireland,MeContext=NR01gNodeBRadio00009,ManagedElement=NR01gNodeBRadio00009,OCUCPFunction=1",
+                "urn:cmHandle:395221E080CCF0FD1929103B15999999"
+            ],
+            "geranFqBands": [
+                1,
+                2
+            ],
+            "eUtranFqBands": null,
+            "nRFqBands": null,
+            "metadata": {
+                "reliabilityIndicator": "OK",
+                "firstDiscovered": "<AFTER TEST START TIME>",
+                "lastModified": "<AFTER TEST START TIME>"
+            }
+        },
+        {
+            "id": "AntennaCapability_4",
+            "CD_sourceIds": [
+                "urn:3gpp:dn:SubNetwork=Europe,SubNetwork=Ireland,MeContext=NR01gNodeBRadio00009,ManagedElement=NR01gNodeBRadio00009,OCUCPFunction=1",
+                "urn:cmHandle:395221E080CCF0FD1929103B15999999"
+            ],
+            "geranFqBands": [
+                1,
+                2
+            ],
+            "eUtranFqBands": null,
+            "nRFqBands": null,
+            "metadata": {
+                "reliabilityIndicator": "OK",
+                "firstDiscovered": "<AFTER TEST START TIME>",
+                "lastModified": "<AFTER TEST START TIME>"
+            }
+        }
+    ],
+    "CFC235E0404703D1E4454647DF8AAE2C193DB402": [
+        {
+            "id": "relation_3",
+            "aSide_AntennaModule": "AntennaModule_3",
+            "bSide_AntennaCapability": "AntennaCapability_3",
+            "metadata": {
+                "reliabilityIndicator": "OK",
+                "firstDiscovered": "<AFTER TEST START TIME>",
+                "lastModified": "<AFTER TEST START TIME>"
+            }
+        },
+        {
+            "id": "relation_4",
+            "aSide_AntennaModule": "AntennaModule_4",
+            "bSide_AntennaCapability": "AntennaCapability_4",
+            "metadata": {
+                "reliabilityIndicator": "OK",
+                "firstDiscovered": "<AFTER TEST START TIME>",
+                "lastModified": "<AFTER TEST START TIME>"
+            }
+        }
+    ]
+}

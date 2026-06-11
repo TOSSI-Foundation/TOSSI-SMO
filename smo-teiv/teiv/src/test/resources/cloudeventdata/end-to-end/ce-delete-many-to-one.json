@@ -1,0 +1,34 @@
+{
+    "specversion": "1.0",
+    "id": "a30e63c9-d29e-46ff-b99a-b63ed83f0003",
+    "source": "dmi-plugin:nm-1",
+    "type": "topology-inventory-ingestion.delete",
+    "time": "2023-10-25T13:30:01Z",
+    "datacontenttype": "application/json",
+    "dataschema": "topology-inventory-ingestion:events:delete:1.0.0",
+    "data": {
+        "entities": [
+            {
+                "o-ran-smo-teiv-ran:AntennaCapability": [
+                    {
+                        "id": "AntennaCapability_1"
+                    }
+                ],
+                "o-ran-smo-teiv-ran:NRSectorCarrier": [
+                    {
+                        "id": "NRSectorCarrier_1"
+                    }
+                ]
+            }
+        ],
+        "relationships": [
+            {
+                "o-ran-smo-teiv-ran:NRSECTORCARRIER_USES_ANTENNACAPABILITY": [
+                    {
+                        "id": "Relation_ManyToOne_1"
+                    }
+                ]
+            }
+        ]
+    }
+}

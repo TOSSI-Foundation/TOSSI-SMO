@@ -1,0 +1,56 @@
+{
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "alarmEventRecordId": {
+                "type": "string"
+            },
+            "resourceTypeID": {
+                "type": "string"
+            },
+            "resourceID": {
+                "type": "string"
+            },
+            "alarmDefinitionID": {
+                "type": "string"
+            },
+            "probableCauseID": {
+                "type": "string"
+            },
+            "alarmRaisedTime": {
+                "type": "string"
+            },
+            "alarmChangedTime": {
+                "type": "string"
+            },
+            "alarmAcknowledgeTime": {
+                "type": "string"
+            },
+            "alarmAcknowledged": {
+                "type": "boolean"
+            },
+            "perceivedSeverity": {
+                "type": "integer"
+            },
+            "extensions": {
+                "type": [
+                    "null",
+                    "object"
+                ],
+                "default": null
+            }
+        },
+        "required": [
+            "alarmEventRecordId",
+            "resourceTypeID",
+            "resourceID",
+            "alarmDefinitionID",
+            "probableCauseID",
+            "alarmRaisedTime",
+            "alarmAcknowledged",
+            "perceivedSeverity",
+            "extensions"
+        ]
+    }
+}

@@ -1,0 +1,54 @@
+{
+    "specversion": "1.0",
+    "id": "a30e63c9-d29e-46ff-b99a-b63ed83f0003",
+    "source": "dmi-plugin:nm-1",
+    "type": "topology-inventory-ingestion.create",
+    "time": "2023-10-25T13:30:01Z",
+    "datacontenttype": "application/json",
+    "dataschema": "topology-inventory-ingestion:events:create:1.0.0",
+    "data": {
+        "entities": [
+            {
+                "o-ran-smo-tiev-oam:ManagedElement": [
+                    {
+                        "id": "ManagedElement_2",
+                        "attributes": {
+
+                        },
+                        "sourceIds": [
+                            "source1",
+                            "source2"
+                        ]
+                    }
+                ],
+                "o-ran-smo-teiv-ran:OCUCPFunction": [
+                    {
+                        "id": "OCUCPFunction_2",
+                        "attributes": {
+
+                        },
+                        "sourceIds": [
+                            "source1",
+                            "source2"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "relationships": [
+            {
+                "o-ran-smo-teiv-rel-oam-ran:MANAGEDELEMENT_MANAGES_OCUCPFUNCTION": [
+                    {
+                        "id": "Relation_OneToMany_1",
+                        "aSide": "ManagedElement_2",
+                        "bSide": "OCUCPFunction_2",
+                        "sourceIds": [
+                            "source1",
+                            "source2"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,9 @@
+TOSCA-Meta-File-Version: 1.0
+Created-by: dummy_user
+CSAR-Version: 1.1
+Entry-Definitions: Definitions/sample_cnf_top.vnfd.yaml
+
+Name: Files/kubernetes/du.tgz
+Content-Type: test-data
+Algorithm: SHA-256
+Hash: 7076a4fe28da395d5928a1d855155220667aab028f73636918079d7f30fb7a0c

@@ -1,0 +1,10 @@
+---
+distribution_type: container
+container_release_tag: 0.2.1
+container_pull_registry: nexus3.o-ran-sc.org:10004
+container_push_registry: nexus3.o-ran-sc.org:10002
+project: nonrtric
+ref: d091f3a871e3d3b66401bb999bf4035676efb5ee
+containers:
+    - name: nonrtric-plt-servicemanager
+      version: 0.2.1

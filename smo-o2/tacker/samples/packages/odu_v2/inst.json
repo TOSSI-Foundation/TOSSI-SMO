@@ -1,0 +1,22 @@
+{
+  "flavourId": "simple",
+  "vimConnectionInfo": {
+    "vim1": {
+      "vimId": "897af4d6-9340-4f81-87ca-2bb6b13ca4f7",
+      "vimType": "kubernetes"
+    }
+  },
+  "additionalParams": {
+    "helm_chart_path": "Files/kubernetes/du.tgz",
+    "helm_parameters": {
+      "service.port": 8081,
+      "service.type": "NodePort"
+    },
+    "helm_value_names": {
+      "odu1": {
+        "replica": "replicaCount"
+      }
+    },
+    "namespace": "default"
+  }
+}

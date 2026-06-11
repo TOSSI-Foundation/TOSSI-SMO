@@ -1,0 +1,46 @@
+{
+    "specversion": "1.0",
+    "id": "a30e63c9-d29e-46ff-b99a-b63ed83f1113",
+    "source": "dmi-plugin:nm-1",
+    "type": "topology-inventory-ingestion.create",
+    "time": "2023-10-25T13:30:01Z",
+    "datacontenttype": "application/json",
+    "dataschema": "topology-inventory-ingestion:events:create:1.0.0",
+    "data": {
+        "entities": [
+            {
+                "o-ran-smo-teiv-equipment:Site": [
+                    {
+                        "id": "Site1",
+                        "sourceIds": [
+                            "urn:3gpp:dn:fdn1",
+                            "urn:cmHandle:1234"
+                        ],
+                        "attributes": {
+                            "name": "geo-location1",
+                            "geo-location": {
+                                "latitude": 12.78232,
+                                "longitude": 56.7455
+                            }
+                        }
+                    },
+                    {
+                        "id": "Site2",
+                        "sourceIds": [
+                            "urn:3gpp:dn:fdn2",
+                            "urn:cmHandle:2234"
+                        ],
+                        "attributes": {
+                            "name": "geo-location2",
+                            "geo-location": {
+                                "latitude": 12.78232,
+                                "longitude": 56.7455,
+                                "height": 123.1234
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
