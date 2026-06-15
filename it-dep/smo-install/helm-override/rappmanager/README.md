@@ -33,7 +33,7 @@ If you prefer to run a local helm chart repository, see the next section about t
 In dev mode this step is performed as part of the installation. In release/snapshot mode you must install chartmuseum manually if you want to use a local chart repository.
 
 ```bash
-./dep/smo-install/scripts/layer-0/0-setup-charts-museum.sh
+./TOSSI-SMO/it-dep/smo-install/scripts/layer-0/0-setup-charts-museum.sh
 ```
 
 Notes:

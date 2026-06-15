@@ -51,6 +51,19 @@ nonrtric:
 
 ---
 
+## TOSSI images
+
+Use these flavours to pull images from the TOSSI Foundation's Docker Hub (`docker.io/tossifoundation`):
+
+| Flavour | Installs |
+|---|---|
+| `tossi` | The full SMO |
+| `tossi-standalone` | The Non-RT RIC only |
+
+With these flavours the install scripts also redirect the operator images and the images that flavour values cannot reach. All other flavours pull from their original registries.
+
+---
+
 ## Installation Modes
 
 ### Release/Snapshot Mode Installation
@@ -65,29 +78,37 @@ nonrtric:
 **Steps:**
 1. Clone the repository:
     ```bash
-    git clone --recursive "https://gerrit.o-ran-sc.org/r/it/dep"
+    git clone https://github.com/TOSSI-Foundation/TOSSI-SMO.git
     ```
 2. Setup Helm and plugins:
     ```bash
-    ./dep/smo-install/scripts/layer-0/0-setup-helm3.sh
+    ./TOSSI-SMO/it-dep/smo-install/scripts/layer-0/0-setup-helm3.sh
     ```
 3. To speed up installation, the required images can be pulled manually before starting the installation. Refer to [Manual Image Pulling](#manual-image-pulling) section for details.
 4. Deploy SMO:
+    - TOSSI images, full SMO:
+        ```bash
+        ./TOSSI-SMO/it-dep/smo-install/scripts/layer-2/2-install-oran.sh tossi
+        ```
+    - TOSSI images, Non-RT RIC only:
+        ```bash
+        ./TOSSI-SMO/it-dep/smo-install/scripts/layer-2/2-install-oran.sh tossi-standalone
+        ```
     - Default flavour, release mode:
         ```bash
-        ./dep/smo-install/scripts/layer-2/2-install-oran.sh
+        ./TOSSI-SMO/it-dep/smo-install/scripts/layer-2/2-install-oran.sh
         ```
     - Default flavour, snapshot mode:
         ```bash
-        ./dep/smo-install/scripts/layer-2/2-install-oran.sh default snapshot
+        ./TOSSI-SMO/it-dep/smo-install/scripts/layer-2/2-install-oran.sh default snapshot
         ```
     - Specific flavour, release mode:
         ```bash
-        ./dep/smo-install/scripts/layer-2/2-install-oran.sh <FLAVOUR>
+        ./TOSSI-SMO/it-dep/smo-install/scripts/layer-2/2-install-oran.sh <FLAVOUR>
         ```
     - Specific flavour, snapshot mode:
         ```bash
-        ./dep/smo-install/scripts/layer-2/2-install-oran.sh <FLAVOUR> snapshot
+        ./TOSSI-SMO/it-dep/smo-install/scripts/layer-2/2-install-oran.sh <FLAVOUR> snapshot
         ```
 5. Verify pods:
     ```bash
@@ -100,28 +121,28 @@ nonrtric:
 **Steps:**
 1. Clone the repository:
     ```bash
-    git clone --recursive "https://gerrit.o-ran-sc.org/r/it/dep"
+    git clone https://github.com/TOSSI-Foundation/TOSSI-SMO.git
     ```
 2. Setup chartmuseum and Helm:
     ```bash
-    ./dep/smo-install/scripts/layer-0/0-setup-charts-museum.sh
+    ./TOSSI-SMO/it-dep/smo-install/scripts/layer-0/0-setup-charts-museum.sh
    ```
     ```bash
-    ./dep/smo-install/scripts/layer-0/0-setup-helm3.sh
+    ./TOSSI-SMO/it-dep/smo-install/scripts/layer-0/0-setup-helm3.sh
     ```
 3. Build charts:
     ```bash
-    ./dep/smo-install/scripts/layer-1/1-build-all-charts.sh
+    ./TOSSI-SMO/it-dep/smo-install/scripts/layer-1/1-build-all-charts.sh
     ```
 4. To speed up installation, the required images can be pulled manually before starting the installation. Refer to [Manual Image Pulling](#manual-image-pulling) section for details.
 5. Deploy SMO:
     - Default flavour:
         ```bash
-        ./dep/smo-install/scripts/layer-2/2-install-oran.sh default dev
+        ./TOSSI-SMO/it-dep/smo-install/scripts/layer-2/2-install-oran.sh default dev
         ```
     - Specific flavour:
         ```bash
-        ./dep/smo-install/scripts/layer-2/2-install-oran.sh <FLAVOUR> dev
+        ./TOSSI-SMO/it-dep/smo-install/scripts/layer-2/2-install-oran.sh <FLAVOUR> dev
         ```
 6. Verify pods:
     ```bash
@@ -133,16 +154,16 @@ nonrtric:
 ## Uninstallation
 To remove all components:
 ```bash
-./dep/smo-install/scripts/uninstall-all.sh
+./TOSSI-SMO/it-dep/smo-install/scripts/uninstall-all.sh
 ```
 
 ---
 ## Manual Image Pulling
 At times, the installation may be slower due to slow image pulls. To mitigate this, you can manually pull the required images before starting the installation.
 
-To generate the list of required images, run:
+The script below lists the images of the default flavour, from their original registries. To generate the list, run:
 ```bash
-./dep/smo-install/scripts/sub-scripts/generate-image-list.sh <HELM_REPO>
+./TOSSI-SMO/it-dep/smo-install/scripts/sub-scripts/generate-image-list.sh <HELM_REPO>
 ```
 Where `<HELM_REPO>` is either `oran-snapshot` or `oran-release` or `local` (depends on the helm repo configuration). The default is `oran-release`.
 

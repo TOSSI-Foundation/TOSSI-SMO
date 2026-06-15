@@ -23,7 +23,10 @@ OVERRIDEYAML=$1
 HELM_REPO=$2
 
 echo "Installing SMO from HELM Repo : $HELM_REPO"
-helm upgrade --install oran-smo "$HELM_REPO"/smo --namespace smo -f "$OVERRIDEYAML"  --timeout 15m
+# TOSSI: rewrite the images that no chart value reaches
+POST_RENDER=()
+[ -n "$TOSSI_IMAGE_HUB" ] && POST_RENDER=(--post-renderer "$(dirname "$(readlink -f "$0")")/tossi-image-hub.sh")
+helm upgrade --install oran-smo "$HELM_REPO"/smo --namespace smo -f "$OVERRIDEYAML" "${POST_RENDER[@]}" --timeout 15m
 
 check_for_secrets() {
     try=0

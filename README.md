@@ -16,14 +16,14 @@
   &nbsp;·&nbsp;
   <a href="https://github.com/TOSSI-Foundation/TOSSI-NRT-RIC">TOSSI Near-RT RIC</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/TOSSI-Foundation/tossi-unms">TOSSI UNMS</a>
+  <a href="it-dep/smo-install/README.md">Build guide</a>
   &nbsp;·&nbsp;
   <a href="#repository-contents">Repository contents</a>
 </p>
 
 ## Overview
 
-TOSSI-SMO is the Service Management and Orchestration (SMO) layer of the TOSSI platform. It provides the **TOSSI NMS** and **UNMS** with a standards-based management plane for policy control, configuration and assurance, data collection, topology, and RAN automation, operated through a single console.
+TOSSI-SMO is the Service Management and Orchestration (SMO) layer of the TOSSI platform. It provides the **TOSSI NMS** with a standards-based management plane for policy control, configuration and assurance, data collection, topology, and RAN automation, operated through a single console.
 
 TOSSI SMO is based on the SMO and Non-RT RIC projects of the O-RAN Software Community (O-RAN SC), together with the ONAP CCSDK O-RAN component. The TOSSI Foundation maintains this codebase. The original copyright notices and licences of every component are kept.
 
@@ -41,16 +41,43 @@ TOSSI SMO is based on the SMO and Non-RT RIC projects of the O-RAN Software Comm
 
 ## NMS and SMO Integration
 
-The NMS and UNMS do not address individual SMO services directly. Integration is provided by a set of **TOSSI agents**, which carry out deployment, connectivity, monitoring and remediation on behalf of the operator across the SMO, the Near-RT RIC and the RAN.
+The NMS does not address individual SMO services directly. Integration is provided by a set of **TOSSI agents**, which carry out deployment, connectivity, monitoring and remediation on behalf of the operator across the SMO, the Near-RT RIC and the RAN.
 
 - **SMO deploy agent.** Automates SMO installation on Kubernetes through a validated, repeatable workflow: prerequisite verification, installation, readiness evaluation and a definitive health verdict (healthy, partial or failing). Known installation faults are remediated automatically, and the deployment is monitored continuously thereafter.
 - **RIC agent.** Deploys the Near-RT RIC and its xApps, and registers each RIC with the SMO so that A1 policies can be delivered to it.
 - **O1 agent.** Establishes O1 connectivity between a RAN and the SMO and continuously verifies the configuration, fault and performance paths end to end. Failures are reported at the first affected link, with the cause and the responsible party.
 - **Operations agent.** Monitors the running SMO, detects degraded components, determines the root cause and recommends or applies a remediation. Its level of autonomy is set by the operator, from advisory-only to fully automatic. Every change is auditable and reversible.
 
-**UNMS** is the operations portal deployed alongside the SMO. Its agents operate through an identity gateway, so each action is authenticated, authorized and traceable.
+Together, the NMS and agents deliver a closed-loop workflow in which the network is deployed, connected, monitored and remediated from a single console, with the SMO as the underlying platform.
 
-Together, the NMS, UNMS and agents deliver a closed-loop workflow in which the network is deployed, connected, monitored and remediated from a single console, with the SMO as the underlying platform.
+## Build and deployment
+
+The [SMO build guide](it-dep/smo-install/README.md) covers prerequisites, installation flavours, release and development modes, uninstallation and troubleshooting.
+
+**Prerequisites:** a VM with 64 GB memory, 20 vCPUs and 100 GB disk, Kubernetes 1.30 or later, and Helm 3.12.0 or later (below 4.0.0). The guide lists the remaining tools.
+
+To install the Non-RT RIC on its own, run the following from the root of this repository:
+
+```bash
+./it-dep/smo-install/scripts/layer-0/0-setup-helm3.sh
+./it-dep/smo-install/scripts/layer-2/2-install-oran.sh tossi-standalone
+```
+
+To uninstall:
+
+```bash
+./it-dep/smo-install/scripts/uninstall-all.sh
+```
+
+The `tossi` flavours pull images from the TOSSI Foundation's [Docker Hub](https://hub.docker.com/u/tossifoundation). The default (release) mode installs the charts published by O-RAN SC, not charts built from this source tree.
+
+| Flavour | Installs |
+|---|---|
+| [`tossi-standalone`](it-dep/smo-install/helm-override/tossi-standalone/README.md) | `standalone-nonrtric` with TOSSI Foundation images. |
+| [`tossi`](it-dep/smo-install/helm-override/tossi/README.md) | The complete deployment with TOSSI Foundation images. |
+| [`standalone-nonrtric`](it-dep/smo-install/helm-override/standalone-nonrtric/README.md) | Non-RT RIC without the ONAP and SMO components. RANPM is disabled, and rApp Manager is not fully functional. |
+| [`rappmanager`](it-dep/smo-install/helm-override/rappmanager/README.md) | rApp Manager with ONAP ACM integration. |
+| `default` | The complete deployment, including RANPM. This needs the most resources. |
 
 ## Repository contents
 
@@ -62,7 +89,7 @@ Together, the NMS, UNMS and agents deliver a closed-loop workflow in which the n
 | Simulators | `sim-a1-interface`, `sim-o1-interface`, `sim-o1-ofhmp-interfaces` |
 | Deployment and testing | `it-dep`, `it-test` |
 
-Build and run instructions are provided in each component's own `README` or `docs/` directory. Components are primarily implemented in Java, Go and Python, packaged as containers and deployed with Helm.
+Component-level build and run instructions are provided in each component's own `README` or `docs/` directory. Components are primarily implemented in Java, Go and Python, packaged as containers and deployed with Helm.
 
 ## Contributing
 

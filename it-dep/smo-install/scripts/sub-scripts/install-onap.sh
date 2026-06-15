@@ -44,9 +44,19 @@ if [ "$INSTALL_STRIMZI" == "true" ]; then
   fi
 
   echo "### Installing Strimzi Kafka Operator (From Helm repo $STRIMZI_HELM_REPO) ###"
-  helm upgrade --install strimzi-kafka-operator "$STRIMZI_HELM_REPO"/strimzi-kafka-operator --namespace strimzi-system --version 0.45.0 --set watchAnyNamespace=true --create-namespace &
+  STRIMZI_TOSSI=()
+  if [ -n "$TOSSI_IMAGE_HUB" ]; then
+    # TOSSI: Strimzi 0.45 cannot read /version of Kubernetes 1.33+, so hand it the fields it knows
+    VERSION_FILE=$(mktemp)
+    kubectl get --raw /version | jq -r '{major, minor, gitVersion, gitCommit, gitTreeState, buildDate, goVersion, compiler, platform} | .major |= gsub("[^0-9]"; "") | .minor |= gsub("[^0-9]"; "") | to_entries[] | "\(.key)=\(.value)"' > "$VERSION_FILE"
+    STRIMZI_TOSSI=(--set defaultImageRegistry=docker.io --set "defaultImageRepository=$TOSSI_IMAGE_HUB" --set 'extraEnvs[0].name=STRIMZI_KUBERNETES_VERSION' --set-file "extraEnvs[0].value=$VERSION_FILE")
+  fi
+  helm upgrade --install strimzi-kafka-operator "$STRIMZI_HELM_REPO"/strimzi-kafka-operator --namespace strimzi-system --version 0.45.0 --set watchAnyNamespace=true "${STRIMZI_TOSSI[@]}" --create-namespace &
 fi
 
 kubectl create namespace onap
 echo "### Installing ONAP part (From Helm repo $HELM_REPO) ###"
-helm deploy --debug onap "$HELM_REPO"/onap --namespace onap -f $1 --create-namespace
+# TOSSI: rewrite the images that no chart value reaches
+POST_RENDER=()
+[ -n "$TOSSI_IMAGE_HUB" ] && POST_RENDER=(--post-renderer "$SCRIPT_PATH/tossi-image-hub.sh")
+helm deploy --debug onap "$HELM_REPO"/onap --namespace onap -f $1 "${POST_RENDER[@]}" --create-namespace

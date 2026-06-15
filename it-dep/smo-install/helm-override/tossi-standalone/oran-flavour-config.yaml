@@ -1,0 +1,154 @@
+# SPDX-FileCopyrightText: 2026 TOSSI Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# TOSSI Non-RT RIC only: the standalone-nonrtric flavour with TOSSI Foundation images.
+# Images come from docker.io/tossifoundation. Install with this flavour so that
+# the install scripts also redirect the images that values cannot reach.
+
+a1simulator:
+  image:
+    name: a1-simulator
+capifcore:
+  image:
+    name: nonrtric-plt-capifcore
+common:
+  enabled: false
+  kafka-client:
+    image:
+      name: cp-kafka
+  keycloak:
+    image:
+      name: docker.io/tossifoundation/keycloak
+  minio:
+    image:
+      minio:
+        name: minio
+        tag: 2025.6.13-debian-12-r2
+      minioclient:
+        name: minio-client
+        tag: 2025.7.21-debian-12-r3
+  opa:
+    image:
+      name: opa
+  redpanda-console:
+    image:
+      redpanda:
+        name: console
+controlpanel:
+  image:
+    name: nonrtric-controlpanel
+dmaapadapterservice:
+  image:
+    name: nonrtric-plt-dmaapadapter
+dmeparticipant:
+  image:
+    name: nonrtric-plt-participant-impl-dme
+global:
+  image:
+    kubectl:
+      name: kubectl
+  imageRegistry: docker.io
+  nexusProxyRepo: docker.io/tossifoundation
+  nexusReleaseRepo: docker.io/tossifoundation
+  nexusSnapshotRepo: docker.io/tossifoundation
+  nexusStagingRepo: docker.io/tossifoundation
+informationservice:
+  image:
+    name: nonrtric-plt-informationcoordinatorservice
+kong:
+  kong:
+    image:
+      repository: docker.io/tossifoundation/kong
+    ingressController:
+      image:
+        repository: docker.io/tossifoundation/kubernetes-ingress-controller
+    postgresql:
+      image:
+        registry: docker.io
+        repository: tossifoundation/postgresql
+      volumePermissions:
+        image:
+          registry: docker.io
+          repository: tossifoundation/os-shell
+nonrtric:
+  installDmeparticipant: false
+  installRanpm: false
+  installTopology: false
+nonrtricgateway:
+  image:
+    name: nonrtric-gateway
+policymanagementservice:
+  image:
+    name: nonrtric-plt-a1policymanagementservice
+ranpm:
+  nrt-dfc:
+    image:
+      authtoken:
+        name: nonrtric-plt-auth-token-fetch
+      dfc:
+        name: nonrtric-plt-ranpm-datafilecollector
+        tag: 1.2.1-tossi1
+  nrt-kafka-producer-pm-json2influx:
+    image:
+      name: nonrtric-plt-ranpm-pm-file-converter
+      tag: 1.2.1-tossi1
+  nrt-kafka-producer-pm-json2kafka:
+    image:
+      name: nonrtric-plt-ranpm-pm-file-converter
+      tag: 1.2.1-tossi1
+  nrt-kafka-producer-pm-xml2json:
+    image:
+      name: nonrtric-plt-ranpm-pm-file-converter
+      tag: 1.2.1-tossi1
+  nrt-pm-log:
+    image:
+      authtoken:
+        name: nonrtric-plt-auth-token-fetch
+      pmlog:
+        name: nonrtric-plt-pmlog
+        tag: 1.2.0-tossi1
+  nrt-pm-producer-json2kafka:
+    image:
+      authtoken:
+        name: nonrtric-plt-auth-token-fetch
+      pmproducer:
+        name: nonrtric-plt-pmproducer
+        tag: 1.2.0-tossi1
+rappmanager:
+  image:
+    name: nonrtric-plt-rappmanager
+servicemanager:
+  image:
+    name: nonrtric-plt-servicemanager
+smo:
+  installTeiv: false
+topology:
+  image:
+    name: smo-topology-api-v2
+topology-exposure-inventory:
+  focom-to-teiv-adapter:
+    image:
+      name: smo-focom-to-teiv-adapter
+  ncmp-to-teiv-adapter:
+    image:
+      name: smo-ncmp-to-teiv-adapter
+  postgresql:
+    image:
+      registry: docker.io
+      repository: tossifoundation/postgresql
+    volumePermissions:
+      image:
+        registry: docker.io
+        repository: tossifoundation/os-shell
+  topology-exposure:
+    image:
+      teiv:
+        name: smo-teiv-exposure
+  topology-exposure-inventory:
+    image:
+      teiv:
+        name: smo-teiv-exposure
+  topology-ingestion:
+    image:
+      teiv:
+        name: smo-teiv-ingestion

@@ -69,6 +69,13 @@ if [ -z "$1" ]
     fi
 fi
 
+# TOSSI: the tossi flavours take every image from the TOSSI Foundation's Docker Hub.
+# The sub-scripts read this for the images that flavour values cannot reach.
+case "$FLAVOUR" in
+  tossi|tossi-*) export TOSSI_IMAGE_HUB="tossifoundation" ;;
+  *) unset TOSSI_IMAGE_HUB ;;
+esac
+
 if [ -z "$2" ]
   then
     echo "No mode supplied, going to release"

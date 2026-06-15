@@ -31,7 +31,10 @@ OVERRIDEYAML=$1
 HELM_REPO=$2
 
 echo "Installing NONRTRIC from HELM Repo : $HELM_REPO"
-helm upgrade --install oran-nonrtric "$HELM_REPO"/nonrtric --namespace nonrtric -f "$OVERRIDEYAML" --set nonrtric.persistence.mountPath="/dockerdata-nfs/deployment-$3"
+# TOSSI: rewrite the images that no chart value reaches
+POST_RENDER=()
+[ -n "$TOSSI_IMAGE_HUB" ] && POST_RENDER=(--post-renderer "$(dirname "$(readlink -f "$0")")/tossi-image-hub.sh")
+helm upgrade --install oran-nonrtric "$HELM_REPO"/nonrtric --namespace nonrtric -f "$OVERRIDEYAML" "${POST_RENDER[@]}" --set nonrtric.persistence.mountPath="/dockerdata-nfs/deployment-$3"
 
 check_for_secrets() {
     try=0

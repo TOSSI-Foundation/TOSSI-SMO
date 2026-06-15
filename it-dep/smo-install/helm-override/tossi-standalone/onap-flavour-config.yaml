@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 TOSSI Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# TOSSI Non-RT RIC only: the standalone-nonrtric flavour with TOSSI Foundation images.
+# Images come from docker.io/tossifoundation. Install with this flavour so that
+# the install scripts also redirect the images that values cannot reach.
+
+cps:
+  cps-core:
+    image: tossifoundation/cps-and-ncmp:3.5.4
+  cps-temporal:
+    image: tossifoundation/cps-temporal:1.2.1
+    timescaledb:
+      image: tossifoundation/timescaledb:2.16.1-pg14
+  enabled: false
+  ncmp-dmi-plugin:
+    image: tossifoundation/ncmp-dmi-plugin:1.5.0
+dcaegen2-services:
+  dcae-ves-collector:
+    image: tossifoundation/org.onap.dcaegen2.collectors.ves.vescollector:1.12.4
+  enabled: false
+global:
+  busyboxImage: tossifoundation/busybox:1.37.0
+  dockerHubRepository: docker.io
+  envsubstImage: tossifoundation/envsubst:latest
+  imageRegistry: docker.io
+  postgresImage: tossifoundation/crunchy-postgres:centos8-13.2-4.6.1
+  readinessImage: tossifoundation/readiness:6.2.0
+  repository: docker.io
+mariadb-galera:
+  enabled: false
+  mariadbOperator:
+    image: tossifoundation/mariadb
+policy:
+  enabled: false
+  policy-apex-pdp:
+    image: tossifoundation/policy-apex-pdp:4.2.0
+  policy-api:
+    dbmigrator:
+      image: tossifoundation/policy-db-migrator:4.2.0
+    image: tossifoundation/policy-api:4.2.0
+    postgresImage: tossifoundation/postgres:17.2
+  policy-clamp-ac-a1pms-ppnt:
+    image: tossifoundation/policy-clamp-ac-a1pms-ppnt:8.2.0
+  policy-clamp-ac-http-ppnt:
+    image: tossifoundation/policy-clamp-ac-http-ppnt:8.2.0
+  policy-clamp-ac-k8s-ppnt:
+    image: tossifoundation/policy-clamp-ac-k8s-ppnt:8.2.0
+  policy-clamp-ac-kserve-ppnt:
+    image: tossifoundation/policy-clamp-ac-kserve-ppnt:8.2.0
+  policy-clamp-ac-pf-ppnt:
+    image: tossifoundation/policy-clamp-ac-pf-ppnt:8.2.0
+  policy-clamp-runtime-acm:
+    image: tossifoundation/policy-clamp-runtime-acm:8.2.0
+  policy-pap:
+    image: tossifoundation/policy-pap:4.2.0
+postgres:
+  enabled: false
+sdnc:
+  enabled: false
+  image: tossifoundation/sdnc-image:2.6.1
+  sdnc-ansible-server:
+    image: tossifoundation/sdnc-ansible-server-image:2.6.1
+  sdnc-web:
+    image: tossifoundation/sdnc-web-image:2.6.1
+strimzi:
+  enabled: false
